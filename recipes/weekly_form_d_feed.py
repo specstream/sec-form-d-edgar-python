@@ -22,6 +22,8 @@ try:
     new = rows(args.list, args.max_cents, new_only=True)
 except SpecStreamError as error:
     raise SystemExit(str(error)) from None
+if isinstance(new, dict):
+    raise SystemExit(f"{new.get('new_rows_waiting', 0):,} new filings waiting, ${new.get('price_cents_all', 0) / 100:,.2f}. Run with --max-cents above 0 to take them.")
 kept = [r for r in new if float(r.get("Amount raised") or 0) >= args.min_raise]
 print(f"{len(new):,} new filings, {len(kept):,} raised ${args.min_raise:,.0f} or more.")
 if kept:
